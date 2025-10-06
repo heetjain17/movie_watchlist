@@ -1,3 +1,33 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* global.css */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Define CSS variables for light mode */
+  [data-mode="light"] {
+    --background: 220 13% 91%; /* slate-200 */
+    --foreground: 224 71% 4%;   /* slate-950 */
+    --card: 0 0% 100%;          /* white */
+    --card-foreground: 222 47% 11%; /* slate-700 */
+    --primary: 217 91% 60%;     /* blue-600 */
+    --primary-foreground: 0 0% 100%; /* white */
+    --border: 220 13% 88%;      /* slate-300 */
+  }
+
+  /* Define CSS variables for dark mode */
+  [data-mode="dark"] {
+    --background: 224 71% 4%;   /* slate-950 */
+    --foreground: 215 28% 93%;  /* slate-200 */
+    --card: 220 13% 18%;        /* slate-800 */
+    --card-foreground: 217 33% 80%; /* slate-400 */
+    --primary: 217 91% 60%;     /* blue-600 */
+    --primary-foreground: 0 0% 100%; /* white */
+    --border: 215 28% 23%;      /* slate-700 */
+  }
+}

@@ -8,7 +8,9 @@ node_modules/
 dist/
 web-build/
 expo-env.d.ts
-
+nativewind-env.d.ts
+.vscode-test/
+idea.md 
 # Native
 .kotlin/
 *.orig.*
@@ -17,6 +19,8 @@ expo-env.d.ts
 *.p12
 *.key
 *.mobileprovision
+
+.env
 
 # Metro
 .metro-health-check*
