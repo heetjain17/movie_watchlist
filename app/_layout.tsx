@@ -1,17 +1,35 @@
 import { Stack } from "expo-router";
-import { StatusBar } from "expo-status-bar";
 import "react-native-reanimated";
-import { useColorScheme } from "@/hooks/use-color-scheme";
-import { Text, View } from "react-native";
 import ThemeProvider from "@/context/ThemeProvider";
+import { Colors } from "@/constants/Colors";
+import React from "react";
+import { useTheme } from "@/hooks/useTheme";
 import "@/global.css";
 
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
+function RootNavigator(): React.JSX.Element {
+  const { theme } = useTheme();
+  const themeColors = Colors[theme];
+  return (
+    <Stack
+      screenOptions={{
+        headerStyle: {
+          backgroundColor: themeColors.card,
+        },
+        headerTintColor: themeColors.foreground,
+        headerTitleStyle: {
+          fontWeight: "bold",
+        },
+      }}
+    >
+      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+    </Stack>
+  );
+}
 
+export default function RootLayout(): React.JSX.Element {
   return (
     <ThemeProvider>
-      <></>
+      <RootNavigator />
     </ThemeProvider>
   );
 }

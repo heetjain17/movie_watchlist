@@ -10,13 +10,34 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        background: "hsl(var(--background))",
-        foreground: "hsl(var(--foreground))",
-        card: "hsl(var(--card))",
-        "card-foreground": "hsl(var(--card-foreground))",
-        primary: "hsl(var(--primary))",
-        "primary-foreground": "hsl(var(--primary-foreground))",
-        border: "hsl(var(--border))",
+        background: {
+          light: "hsl(220 13% 91%)",
+          dark: "hsl(224 71% 4%)",
+        },
+        foreground: {
+          light: "hsl(224 71% 4%)",
+          dark: "hsl(215 28% 93%)",
+        },
+        card: {
+          light: "hsl(0 0% 100%)",
+          dark: "hsl(220 13% 18%)",
+        },
+        "card-foreground": {
+          light: "hsl(222 47% 11%)",
+          dark: "hsl(217 33% 80%)",
+        },
+        primary: {
+          light: "hsl(217 91% 60%)",
+          dark: "hsl(217 91% 60%)",
+        },
+        "primary-foreground": {
+          light: "hsl(0 0% 100%)",
+          dark: "hsl(0 0% 100%)",
+        },
+        border: {
+          light: "hsl(220 13% 88%)",
+          dark: "hsl(215 28% 23%)",
+        },
       },
     },
   },
