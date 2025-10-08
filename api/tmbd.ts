@@ -1,0 +1,39 @@
+import axios from "axios";
+import { Movie, PaginatedResponse } from "./tmbdTypes";
+const TMBD_API_URL = "https://api.themoviedb.org/3";
+const API_KEY = process.env.EXPO_PUBLIC_TMBD_API_KEY;
+const READ_ACCESS_TOKEN = process.env.EXPO_PUBLIC_TMBD_API_READ_ACESS_TOKEN;
+
+if (!API_KEY && !READ_ACCESS_TOKEN) {
+  console.warn("Error loading enviroment variables");
+}
+
+const apiClient = axios.create({
+  baseURL: TMBD_API_URL,
+  headers: {
+    accept: "application/json",
+    Authorization: `Bearer ${READ_ACCESS_TOKEN}`,
+  },
+});
+
+export const getTrendingMoives = async (
+  timeWindow: "day" | "week" = "week",
+  page = 1
+): Promise<PaginatedResponse<Movie>> => {
+  try {
+    const res = await apiClient.get<PaginatedResponse<Movie>>(
+      `/trending/movie/${timeWindow}`,
+      {
+        params: {
+          page: page,
+          language: "en-US",
+        },
+      }
+    );
+
+    return res.data;
+  } catch (error) {
+    console.error("Error fetching trending movies:", error);
+    throw error;
+  }
+};

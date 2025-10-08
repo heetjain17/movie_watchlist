@@ -1,10 +1,21 @@
-import { Stack } from "expo-router";
-import "react-native-reanimated";
-import ThemeProvider from "@/context/ThemeProvider";
 import { Colors } from "@/constants/Colors";
-import React from "react";
-import { useTheme } from "@/hooks/useTheme";
+import ThemeProvider from "@/context/ThemeProvider";
+import { useTheme } from "@/context/useTheme";
 import "@/global.css";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Stack } from "expo-router";
+import React from "react";
+import "react-native-reanimated";
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      refetchOnWindowFocus: false,
+      retry: 1,
+      staleTime: 1000 * 60 * 60,
+    },
+  },
+});
 
 function RootNavigator(): React.JSX.Element {
   const { theme } = useTheme();
@@ -28,8 +39,10 @@ function RootNavigator(): React.JSX.Element {
 
 export default function RootLayout(): React.JSX.Element {
   return (
-    <ThemeProvider>
-      <RootNavigator />
-    </ThemeProvider>
+    <QueryClientProvider client={queryClient}>
+      <ThemeProvider>
+        <RootNavigator />
+      </ThemeProvider>
+    </QueryClientProvider>
   );
 }

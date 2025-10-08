@@ -1,6 +1,6 @@
 import React from "react";
 import { Tabs } from "expo-router";
-import { useTheme } from "@/hooks/useTheme";
+import { useTheme } from "@/context/useTheme";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Colors } from "@/constants/Colors";
 import "@/global.css";
