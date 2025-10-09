@@ -1,6 +1,7 @@
+import { Colors } from "@/constants/Colors";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useColorScheme } from "nativewind";
 import React, { createContext, useEffect, useState } from "react";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { View } from "react-native";
 
 interface ThemeContextType {
@@ -52,6 +53,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
     await AsyncStorage.setItem("theme_preference", preference);
   };
 
+  const currentColors = Colors[theme];
   return (
     <ThemeContext.Provider
       value={{
@@ -60,7 +62,10 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
         setThemePreference: handleSetThemePreference,
       }}
     >
-      <View data-mode={theme} style={{ flex: 1 }}>
+      <View
+        data-mode={theme}
+        style={{ flex: 1, backgroundColor: currentColors.card }}
+      >
         {children}
       </View>
     </ThemeContext.Provider>

@@ -16,7 +16,7 @@ const Index = () => {
   if (isLoading) {
     return (
       <View className="flex-1 bg-card-light dark:bg-card-dark justify-center items-center">
-        <ActivityIndicator className="my-8" size={"large"} />
+        <ActivityIndicator className="my-8" size={70} />
       </View>
     );
   }

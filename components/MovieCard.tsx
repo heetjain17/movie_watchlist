@@ -1,7 +1,7 @@
 import { Movie } from "@/api/tmbdTypes";
 import { Link } from "expo-router";
 import React from "react";
-import { Image, Text, View } from "react-native";
+import { Image, Pressable, Text, View } from "react-native";
 
 interface MovieCardProps {
   movie: Movie;
@@ -9,7 +9,7 @@ interface MovieCardProps {
 const MovieCard: React.FC<MovieCardProps> = ({ movie }) => {
   return (
     <Link href={`/movie/${movie.id}`} asChild>
-      <View className="flex-1 rounded-lg  bg-card overflow-hidden m-4">
+      <Pressable className="flex-1 rounded-lg  bg-card overflow-hidden m-4">
         <Image
           className="aspect-[2/3] w-full rounded-lg"
           source={{
@@ -25,9 +25,9 @@ const MovieCard: React.FC<MovieCardProps> = ({ movie }) => {
             {movie.title}
           </Text>
         </View>
-      </View>
+      </Pressable>
     </Link>
   );
 };
 
-export default MovieCard;
+export default React.memo(MovieCard);

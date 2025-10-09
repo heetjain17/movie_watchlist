@@ -1,11 +1,7 @@
-import { View, Text } from "react-native";
-import React, { useEffect } from "react";
-import { getTrendingMoives } from "@/api/tmbd";
+import React from "react";
+import { Text, View } from "react-native";
 
 const search = () => {
-  useEffect(() => {
-    getTrendingMoives().then((a) => console.log(a));
-  }, []);
   return (
     <View>
       <Text>search</Text>

@@ -1,9 +1,10 @@
-import React from "react";
-import { Tabs } from "expo-router";
-import { useTheme } from "@/context/useTheme";
-import Ionicons from "@expo/vector-icons/Ionicons";
 import { Colors } from "@/constants/Colors";
+import { useTheme } from "@/context/useTheme";
 import "@/global.css";
+import Ionicons from "@expo/vector-icons/Ionicons";
+import { Tabs } from "expo-router";
+import React from "react";
+
 const layout = () => {
   const { theme } = useTheme();
   const themeColors = Colors[theme];

@@ -23,16 +23,23 @@ function RootNavigator(): React.JSX.Element {
   return (
     <Stack
       screenOptions={{
-        headerStyle: {
-          backgroundColor: themeColors.card,
-        },
+        // headerStyle: {
+        //   backgroundColor: themeColors.card,
+        // },
         headerTintColor: themeColors.foreground,
         headerTitleStyle: {
           fontWeight: "bold",
         },
+        contentStyle: {
+          backgroundColor: themeColors.card,
+        },
       }}
     >
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+      <Stack.Screen
+        name="movie/[id]"
+        options={{ headerTitle: "", headerTransparent: true }}
+      />
     </Stack>
   );
 }
