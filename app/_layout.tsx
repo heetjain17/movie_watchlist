@@ -1,7 +1,7 @@
 import { Colors } from "@/constants/Colors";
 import ThemeProvider from "@/context/ThemeProvider";
-import { useTheme } from "@/context/useTheme";
 import "@/global.css";
+import { useTheme } from "@/hooks/useTheme";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Stack } from "expo-router";
 import React from "react";

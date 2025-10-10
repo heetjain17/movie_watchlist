@@ -1,7 +1,16 @@
-import { useTrendingData } from "@/api/useTmbd";
+import { Movie } from "@/api/tmbdTypes";
 import MovieCard from "@/components/MovieCard";
-import React from "react";
-import { ActivityIndicator, FlatList, Text, View } from "react-native";
+import { useOnline } from "@/hooks/useOnline";
+import { useTheme } from "@/hooks/useTheme";
+import { useTrendingData } from "@/hooks/useTmbd";
+import React, { useCallback } from "react";
+import {
+  ActivityIndicator,
+  FlatList,
+  RefreshControl,
+  Text,
+  View,
+} from "react-native";
 
 const Index = () => {
   const {
@@ -11,7 +20,22 @@ const Index = () => {
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
+    refetch,
+    isRefetching,
   } = useTrendingData();
+
+  const { theme } = useTheme();
+  const isOnline = useOnline();
+
+  if (isOnline === false) {
+    return (
+      <View className="flex-1 bg-card-light dark:bg-card-dark justify-center items-center">
+        <Text className="text-foreground-light dark:text-foreground-dark text-2xl font-bold">
+          You are currently offline.
+        </Text>
+      </View>
+    );
+  }
 
   if (isLoading) {
     return (
@@ -27,39 +51,56 @@ const Index = () => {
         <Text className="text-foreground-light dark:text-foreground-dark text-2xl font-bold">
           Failed to load movies.
         </Text>
-        <Text className="text-foreground-light dark:text-foreground-dark text-2xl font-bold">
-          Please try again
-        </Text>
       </View>
     );
   }
 
   const movies = data?.pages.flatMap((page) => page.results) ?? [];
+
+  const renderMovieCard = useCallback(
+    ({ item }: { item: Movie }) => <MovieCard movie={item} />,
+    []
+  );
+
+  const loadMore = useCallback(() => {
+    if (hasNextPage && !isFetchingNextPage) fetchNextPage();
+  }, [hasNextPage, isFetchingNextPage, fetchNextPage]);
   return (
     <View className="flex-1 bg-card-light dark:bg-card-dark ">
       <FlatList
         data={movies}
-        renderItem={({ item }) => <MovieCard movie={item} />}
+        renderItem={renderMovieCard}
         keyExtractor={(item) => item.id.toString()}
-        className=""
-        onEndReached={() => {
-          if (hasNextPage) fetchNextPage();
-        }}
+        numColumns={2}
+        onEndReachedThreshold={0.8}
+        onEndReached={loadMore}
         ListFooterComponent={() => {
-          if (isFetchingNextPage)
-            return <ActivityIndicator className="my-8" size={"large"} />;
-
-          if (!isFetchingNextPage && !hasNextPage)
+          if (!hasNextPage) {
             return (
-              <Text className="my-8 text-center font-bold text-foreground-light dark:text-foreground-dark">
+              <Text className="my-8 text-center font-bold text-card-foreground-light dark:text-foreground-dark">
                 You've seen it all!
               </Text>
             );
-
+          }
+          if (isFetchingNextPage) {
+            return <ActivityIndicator className="my-8" size="large" />;
+          }
           return null;
         }}
-        numColumns={2}
-        onEndReachedThreshold={1}
+        ListEmptyComponent={() => (
+          <View className="flex-1 items-center justify-center">
+            <Text className="text-lg text-foreground-light data:text-foreground-dark">
+              No trending movies found.
+            </Text>
+          </View>
+        )}
+        refreshControl={
+          <RefreshControl
+            refreshing={isRefetching}
+            onRefresh={refetch}
+            tintColor={theme === "dark" ? "white" : "black"}
+          />
+        }
       />
     </View>
   );

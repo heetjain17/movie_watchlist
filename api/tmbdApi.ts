@@ -54,3 +54,32 @@ export const getMovieDetails = async (
     throw error;
   }
 };
+
+export const searchMovies = async (
+  query: string,
+  page: number = 1
+): Promise<PaginatedResponse<Movie>> => {
+  try {
+    const res = await apiClient.get<PaginatedResponse<Movie>>(`/search/movie`, {
+      params: {
+        query: query,
+        language: "en-US",
+        page: page,
+      },
+    });
+
+    return res.data;
+  } catch (error) {
+    console.error("Error searxhing for movies:", error);
+    throw error;
+  }
+};
+
+export const fetchMoviesByIds = async (movieIds: number[]) => {
+  if (movieIds.length === 0) return [];
+
+  const moviePromises = movieIds.map((id) => getMovieDetails(id));
+  const movies = await Promise.all(moviePromises);
+
+  return movies;
+};

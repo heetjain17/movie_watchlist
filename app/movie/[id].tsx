@@ -1,5 +1,7 @@
-import { useMovieDetails } from "@/api/useTmbd";
-import { useTheme } from "@/context/useTheme";
+import { Colors } from "@/constants/Colors";
+import { useTheme } from "@/hooks/useTheme";
+import { useMovieDetails } from "@/hooks/useTmbd";
+import { useWatchlistStore } from "@/store/watchlistStore";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Stack, useLocalSearchParams } from "expo-router";
 import { StatusBar } from "expo-status-bar";
@@ -12,13 +14,20 @@ import {
   Text,
   View,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 const MovieDetailScreen = () => {
   const { id } = useLocalSearchParams();
-
-  const { data: movie, isLoading, isError } = useMovieDetails(Number(id));
+  const movieId = Number(id);
+  const { data: movie, isLoading, isError } = useMovieDetails(movieId);
   const { theme } = useTheme();
+  const { watchlist, addToWatchlist, removeFromWatchlist, isOnWatchlist } =
+    useWatchlistStore();
 
+  let isMovieOnWatchlist = useWatchlistStore((state) =>
+    state.isOnWatchlist(movieId)
+  );
+  const themeColors = Colors[theme];
   if (isLoading) {
     return (
       <View className="flex-1 items-center justify-center bg-background-light dark:bg-background-dark">
@@ -43,14 +52,17 @@ const MovieDetailScreen = () => {
   const rating = movie.vote_average ? movie.vote_average.toFixed(1) : "N/A";
   const runtime = movie.runtime ? `${movie.runtime} min` : "N/A";
 
+  const handleWatchlistToggle = () => {
+    isMovieOnWatchlist ? removeFromWatchlist(movieId) : addToWatchlist(movieId);
+  };
+
   return (
-    <View className="flex-1 bg-background-light dark:bg-background-dark">
+    <SafeAreaView className="flex-1 bg-background-light dark:bg-background-dark">
       <StatusBar style={theme === "dark" ? "light" : "dark"} />
       <Stack.Screen
         options={{
-          headerTransparent: true,
           headerTitle: "",
-          headerTintColor: "white",
+          headerTintColor: themeColors.foreground,
         }}
       />
 
@@ -107,9 +119,19 @@ const MovieDetailScreen = () => {
             </View>
 
             {/* Watchlist Btn */}
-            <Pressable className="mb-6 rounded-lg bg-primary-light dark:bg-primary-dark p-4 active:opacity-80">
+            <Pressable
+              onPress={handleWatchlistToggle}
+              className="mb-6 rounded-lg flex-row gap-5 justify-center items-center bg-primary-light dark:bg-primary-dark p-4 active:opacity-80"
+            >
+              <Ionicons
+                size={24}
+                color={themeColors["primary-foreground"]}
+                name={isMovieOnWatchlist ? "bookmark" : "bookmark-outline"}
+              />
               <Text className="text-center text-lg font-bold text-primary-foreground-light dark:text-primary-foreground-dark">
-                Add to Watchlist
+                {isMovieOnWatchlist
+                  ? "Remove from watchlist"
+                  : "Add to Watchlist"}
               </Text>
             </Pressable>
 
@@ -130,7 +152,7 @@ const MovieDetailScreen = () => {
           </View>
         </View>
       </ScrollView>
-    </View>
+    </SafeAreaView>
   );
 };
 
