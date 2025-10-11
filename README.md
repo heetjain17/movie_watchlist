@@ -1,50 +1,102 @@
-# Welcome to your Expo app 👋
+# 🎬 Movie Watchlist App 🍿
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A sleek and intuitive **mobile application** built with **React Native** that allows you to discover new movies, search for your favorites, and maintain a personal watchlist.  
+Powered by **The Movie Database (TMDB) API** for up-to-date movie information.
 
-## Get started
+---
 
-1. Install dependencies
+## ✨ Features
 
-   ```bash
-   npm install
-   ```
+- **Discover Movies:** Browse through lists of popular, top-rated, and upcoming movies.  
+- **Powerful Search:** Quickly find any movie by its title.  
+- **Personal Watchlist:** Add or remove movies from your watchlist to keep track of what you want to see.  
+- **Detailed Information:** View movie posters, overviews, ratings, and release dates.  
+- **Clean & Responsive UI:** A user-friendly interface built for a seamless mobile experience.
 
-2. Start the app
+---
 
-   ```bash
-   npx expo start
-   ```
+## 🛠️ Tech Stack
 
-In the output, you'll find options to open the app in a
+- **Framework:** React Native  
+- **Development Environment:** Expo  
+- **Routing:** React Navigation  
+- **HTTP Client:** Axios  
+- **Data Source:** TMDB API  
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+---
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## 🚀 Getting Started
 
-## Get a fresh project
+Follow these instructions to get a copy of the project up and running on your local machine for development and testing purposes.
 
-When you're ready, run:
+### **Prerequisites**
+- Node.js (LTS version recommended)  
+- Yarn or npm  
+- Expo Go app on your physical device or an emulator/simulator on your machine.  
+- Expo CLI:
 
 ```bash
-npm run reset-project
+npm install -g expo-cli
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+---
 
-## Learn more
+## Setup and Installation
 
-To learn more about developing your project with Expo, look at the following resources:
+###1. Get a free TMDB API Key
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Create an account on The Movie Database (TMDB).
+In your account settings, navigate to the API section and register for a developer API key (v3 auth).
 
-## Join the community
+### 2. Clone the repository
+```
+git clone https://github.com/heetjain17/movie_watchlist.git
+cd movie_watchlist
+```
+### 3. Install dependencies
+```
+npm install
+# or
+yarn install
+```
+### 4. Configure Environment Variables
+Create a new file named .env in the root of the project folder.
+Add your TMDB API key:
+```
+TMDB_API_KEY=your_api_key_here
+```
+### 5. Start the development server
+```
+npx expo start
+```
 
-Join our community of developers creating universal apps.
+This will open the Expo Developer Tools in your browser.
+You can now run the app on your preferred device:
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Physical device: Scan the QR code using the Expo Go app.
+
+Emulator/simulator: Press a for Android or i for iOS in the terminal.
+
+---
+## 🤝 Contributing
+
+Contributions are what make the open-source community such an amazing place to learn, inspire, and create.
+Any contributions you make are greatly appreciated ❤️.
+
+If you have suggestions for improvement:
+
+- Fork the repository
+
+- Create a feature branch
+
+- Commit your changes
+
+- Push to the branch
+
+- Open a Pull Request
+```
+# Example Workflow
+git checkout -b feature/AmazingFeature
+git commit -m "Add some AmazingFeature"
+git push origin feature/AmazingFeature
+```
